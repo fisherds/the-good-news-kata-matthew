@@ -72,12 +72,38 @@
 .nm-outline[data-mode="2"] .read,.nm-outline[data-mode="2"] :is(th,td):is(.n,.ot){display:none}
 .nm-outline[data-mode="2"] .ref{padding-left:8px}
 body{margin:0;background:gray} .nm-outline{margin:8px}
+/* Story pairs: the second structure (4 + 4), below the table. Modeled on the user's
+   Genesis 1 page: white cards in two columns, each row a pair (1↔5, 2↔6, 3↔7, 4↔8+9).
+   The cards are in pair order (1, 5, 2, 6, …), so phones show each pair together. */
+.nm-pairs{--g:#2f9e5b;--b:#2f6fd6;--j:#d9822b;--muted:#6b6580;--line:#e2dfeb;margin:16px 8px 8px;padding:16px 12px 12px;border-radius:6px;background:#f7f6fb;color:#1f1b2e;font-family:"Graphik Web",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.5}
+.nm-pairs > header{max-width:760px;margin:0 auto 16px;text-align:center}
+.nm-pairs h2{margin:0 0 6px;font-size:1.6rem;font-weight:700}
+.nm-pairs .summary{margin:0;color:#4f4a60}
+.nm-pairs .grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media (min-width:769px){.nm-pairs .grid{grid-template-columns:1fr 1fr;align-items:start}}
+.nm-pairs .card{min-width:0;background:#fff;border:1px solid #e5e7eb;border-left:5px solid var(--c0);border-radius:12px;padding:14px 18px;box-shadow:0 4px 6px -1px rgb(0 0 0/.1),0 2px 4px -2px rgb(0 0 0/.1);transition:box-shadow .2s}
+.nm-pairs .card:hover{box-shadow:0 10px 15px -3px rgb(0 0 0/.1),0 4px 6px -4px rgb(0 0 0/.1)}
+.nm-pairs .card.g{--c0:var(--g)} .nm-pairs .card.b{--c0:var(--b)} .nm-pairs .card.j{--c0:var(--j)}
+.nm-pairs .card-title{display:flex;align-items:baseline;gap:8px;margin:0;font-size:1.1rem;font-weight:700;color:#4f545e;border-bottom:2px solid #d1d5db;padding-bottom:8px}
+.nm-pairs .card-toggle{flex:1;display:flex;align-items:baseline;gap:6px;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.nm-pairs .card-toggle .chev{flex:none;color:var(--muted);font-size:.8em;transition:transform .15s} .nm-pairs .card-toggle[aria-expanded="true"] .chev{transform:rotate(90deg)}
+.nm-pairs .card-ref{flex:none;font-size:.85rem;font-weight:400;color:var(--muted);white-space:nowrap}
+.nm-pairs .card-body{margin-top:4px} .nm-pairs .card-body[hidden]{display:none}
+.nm-pairs .card-body .ld{background:none;padding:0} .nm-pairs .card-body .ld-reference,.nm-pairs .card-body .ld-caption{display:none} /* the card title says it; credits go at the bottom */
+.nm-pairs .ld-group{font-size:1.05rem} /* Greek reads a little small at 16px */
+.nm-pairs .credits{margin:14px 4px 0;font-size:13px;color:var(--muted)} .nm-pairs .credits p{margin:4px 0}
 </style>
 <script src="scripts/site-header.js?v=2"></script>
 </head>
 <body>
 <site-header></site-header>
 <div class="nm-outline" data-mode="0"><table><thead><tr><th>Title</th><th class="ref">Verse range</th><th class="ot">Matching Pericope</th><th class="n">Greek words</th><th class="n">Verses</th><th class="barc"><span style="position:absolute;left:-9999px">Relative length</span></th></tr></thead><tbody><tr class="x kT" data-unit="kata-matthew-8-1-4 kata-matthew-8-5-13 kata-matthew-8-14-17 kata-matthew-8-18-22 kata-matthew-8-23-27 kata-matthew-8-28-34 kata-matthew-9-1-8 kata-matthew-9-9-13 kata-matthew-9-14-17 kata-matthew-9-18-26 kata-matthew-9-27-31 kata-matthew-9-32-34 kata-matthew-9-35-38"><td style="padding-left:8px"><span class="num"></span> Nine Miracle Stories</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:1–9:38</td><td class="ot"></td><td class="n">1259</td><td class="n">72</td><td class="barc"></td></tr><tr class="g kG" data-unit="kata-matthew-8-1-4 kata-matthew-8-5-13 kata-matthew-8-14-17"><td style="padding-left:8px"><span class="num">1.0</span> First three miracle stories</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:1–8:17</td><td class="ot"></td><td class="n">300</td><td class="n">17</td><td class="barc"></td></tr><tr class="g kP" data-unit="kata-matthew-8-1-4"><td style="padding-left:26px"><span class="num">1.1</span> You can make me clean</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:1–8:4</td><td class="ot"><button class="gospels" type="button" data-gospels="leper" aria-label="In the other Gospels: Mark, Luke">Mk Lk</button></td><td class="n">64</td><td class="n">4</td><td class="barc"><span class="bar" style="width:37.6%"></span></td></tr><tr class="g kP" data-unit="kata-matthew-8-5-13"><td style="padding-left:26px"><span class="num">1.2</span> The centurion’s boy (son / servant)</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:5–8:13</td><td class="ot"><button class="gospels" type="button" data-gospels="centurion" aria-label="In the other Gospels: Luke">Lk</button></td><td class="n">170</td><td class="n">9</td><td class="barc"><span class="bar" style="width:100.0%"></span></td></tr><tr class="g kP" data-unit="kata-matthew-8-14-17"><td style="padding-left:26px"><span class="num">1.3</span> Peter’s mother-in-law</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:14–8:17</td><td class="ot"></td><td class="n">66</td><td class="n">4</td><td class="barc"><span class="bar" style="width:38.8%"></span></td></tr><tr class="f kP top" data-unit="kata-matthew-8-18-22"><td style="padding-left:8px"><span class="num"></span> Follow me</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:18–8:22</td><td class="ot"></td><td class="n">83</td><td class="n">5</td><td class="barc"><span class="bar" style="width:48.8%"></span></td></tr><tr class="b kG" data-unit="kata-matthew-8-23-27 kata-matthew-8-28-34 kata-matthew-9-1-8"><td style="padding-left:8px"><span class="num">2.0</span> Second three miracle stories</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:23–9:8</td><td class="ot"></td><td class="n">348</td><td class="n">20</td><td class="barc"></td></tr><tr class="b kP" data-unit="kata-matthew-8-23-27"><td style="padding-left:26px"><span class="num">2.1</span> Jesus calms a storm</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:23–8:27</td><td class="ot"></td><td class="n">77</td><td class="n">5</td><td class="barc"><span class="bar" style="width:45.3%"></span></td></tr><tr class="b kP" data-unit="kata-matthew-8-28-34"><td style="padding-left:26px"><span class="num">2.2</span> Two demon-possessed men</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>8:28–8:34</td><td class="ot"></td><td class="n">141</td><td class="n">7</td><td class="barc"><span class="bar" style="width:82.9%"></span></td></tr><tr class="b kP" data-unit="kata-matthew-9-1-8"><td style="padding-left:26px"><span class="num">2.3</span> Your sins are forgiven</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:1–9:8</td><td class="ot"></td><td class="n">130</td><td class="n">8</td><td class="barc"><span class="bar" style="width:76.5%"></span></td></tr><tr class="f kP top" data-unit="kata-matthew-9-9-13"><td style="padding-left:8px"><span class="num"></span> A meal with Matthew</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:9–9:13</td><td class="ot"></td><td class="n">97</td><td class="n">5</td><td class="barc"><span class="bar" style="width:57.1%"></span></td></tr><tr class="f kP top" data-unit="kata-matthew-9-14-17"><td style="padding-left:8px"><span class="num"></span> Fasting</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:14–9:17</td><td class="ot"></td><td class="n">104</td><td class="n">4</td><td class="barc"><span class="bar" style="width:61.2%"></span></td></tr><tr class="j kG" data-unit="kata-matthew-9-18-26 kata-matthew-9-27-31 kata-matthew-9-32-34"><td style="padding-left:8px"><span class="num">3.0</span> Third three miracle stories</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:18–9:34</td><td class="ot"></td><td class="n">253</td><td class="n">17</td><td class="barc"></td></tr><tr class="j kP" data-unit="kata-matthew-9-18-26"><td style="padding-left:26px"><span class="num">3.1</span> Bleeding and raising the dead</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:18–9:26</td><td class="ot"></td><td class="n">138</td><td class="n">9</td><td class="barc"><span class="bar" style="width:81.2%"></span></td></tr><tr class="j kP" data-unit="kata-matthew-9-27-31"><td style="padding-left:26px"><span class="num">3.2</span> Two blind men</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:27–9:31</td><td class="ot"></td><td class="n">75</td><td class="n">5</td><td class="barc"><span class="bar" style="width:44.1%"></span></td></tr><tr class="j kP" data-unit="kata-matthew-9-32-34"><td style="padding-left:26px"><span class="num">3.3</span> Mute, demon-possessed</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:32–9:34</td><td class="ot"></td><td class="n">40</td><td class="n">3</td><td class="barc"><span class="bar" style="width:23.5%"></span></td></tr><tr class="f kP top" data-unit="kata-matthew-9-35-38"><td style="padding-left:8px"><span class="num"></span> The harvest is plentiful</td><td class="ref"><button class="read" type="button" aria-label="Read the text" title="Read the text">📖</button>9:35–9:38</td><td class="ot"></td><td class="n">74</td><td class="n">4</td><td class="barc"><span class="bar" style="width:43.5%"></span></td></tr></tbody></table></div>
+<section class="nm-pairs" id="pairs" aria-labelledby="pairs-title">
+<header><h2 id="pairs-title">The Stories in Pairs</h2>
+<p class="summary">Above, the nine stories come in three groups of three. Underneath is a second pattern: the first four stories and the last four mirror each other, pair by pair, with the two blind men and the mute man counted together. Read across each row. The number in each title counts who the story is about: one on the left, two on the right, and in the last row none, then three.</p></header>
+<div class="grid"></div>
+<div class="credits"></div>
+</section>
 <script src="scripts/literary-design.js?v=12"></script>
 <script>
 const outline = document.querySelector(".nm-outline");
@@ -256,6 +282,68 @@ outline.addEventListener("click", async (event) => {
   roll(panel, 0, inner.offsetHeight).then(() => {
     for (const animation of [...panel.querySelector(".sheet").getAnimations(), ...inner.getAnimations()]) animation.cancel();
   }, () => {});
+});
+
+// The stories in pairs (docs/nine-miracles-4-4-structure.md): eight cards, in pair order
+// so a phone's single column keeps each pair together. The text, boxes and highlights are
+// the same units the 📖 panels show, so every edit to a unit appears in both places.
+// Card colors are the three groups of the table (green 1–3, blue 4–6, orange 7–9).
+const PAIRS = [
+  { story: "Story 1", count: 1, who: "Leper", theme: "Healing an Outsider", range: "8:1–4", units: ["kata-matthew-8-1-4"], group: "g" },
+  { story: "Story 5", count: 2, who: "Demon-possessed men", theme: "Healing an Outsider", range: "8:28–34", units: ["kata-matthew-8-28-34"], group: "b" },
+  { story: "Story 2", count: 1, who: "Centurion’s boy", theme: "Healing the thrown down", range: "8:5–13", units: ["kata-matthew-8-5-13"], group: "g" },
+  { story: "Story 6", count: 2, who: "Paralyzed man and his friends", theme: "Healing the thrown down", range: "9:1–8", units: ["kata-matthew-9-1-8"], group: "b" },
+  { story: "Story 3", count: 1, who: "Mother-in-law", theme: "Healing life-giving generations", range: "8:14–17", units: ["kata-matthew-8-14-17"], group: "g" },
+  { story: "Story 7", count: 2, who: "Daughters", theme: "Healing life-giving generations", range: "9:18–26", units: ["kata-matthew-9-18-26"], group: "j" },
+  { story: "Story 4", count: 0, who: "Chaos waters", theme: "Giving life out of non-life", range: "8:23–27", units: ["kata-matthew-8-23-27"], group: "b" },
+  { story: "Stories 8, 9", count: 3, who: "Infirmed", theme: "Giving life out of non-life", range: "9:27–34", units: ["kata-matthew-9-27-31", "kata-matthew-9-32-34"], group: "j" },
+];
+const pairs = document.querySelector("#pairs");
+
+async function renderPairs() {
+  const grid = pairs.querySelector(".grid");
+  const credits = new Map(); // credit line → the stories that carry it
+  await Promise.all(PAIRS.map(async (pair) => {
+    const card = document.createElement("article");
+    card.className = `card ${pair.group}`;
+    card.innerHTML =
+      `<h3 class="card-title"><button class="card-toggle" type="button" aria-expanded="true">` +
+      `<span class="chev" aria-hidden="true">▸</span><span>${pair.story}: ${pair.count} ${pair.who} = ${pair.theme}</span></button>` +
+      `<span class="card-ref">${pair.range}</span></h3><div class="card-body"></div>`;
+    grid.append(card);
+    const body = card.querySelector(".card-body");
+    try {
+      const visuals = await Promise.all(pair.units.map(LiteraryDesign.load));
+      const text = LiteraryDesign.render(visuals, pair.range);
+      body.replaceChildren(text);
+      // Each unit's credit, shown once for the whole grid instead of under every card.
+      for (const credit of text.querySelector(".ld-caption").textContent.split(/(?<=\.)\s+(?=Note:|Greek text:)/)) {
+        if (credit.trim()) (credits.get(credit.trim()) || credits.set(credit.trim(), []).get(credit.trim())).push(pair.story);
+      }
+    } catch (error) {
+      body.innerHTML = `<div class="ld"><span class="ld-status">Couldn't load this passage.</span></div>`;
+    }
+  }));
+  // "Stories 1 and 2. Note: this is not a BibleProject translation…"
+  pairs.querySelector(".credits").innerHTML = [...credits]
+    .map(([credit, stories]) => {
+      const numbers = stories.flatMap((s) => s.match(/\d+/g)).map(Number).sort((a, b) => a - b);
+      const list = numbers.length > 1 ? `${numbers.slice(0, -1).join(", ")} and ${numbers.at(-1)}` : numbers[0];
+      const p = document.createElement("p");
+      p.textContent = `${numbers.length > 1 ? "Stories" : "Story"} ${list}. ${credit}`;
+      return p.outerHTML;
+    })
+    .join("");
+}
+if (typeof LiteraryDesign !== "undefined") renderPairs();
+
+// Each card folds up on its own; all start open.
+pairs.addEventListener("click", (event) => {
+  const toggle = event.target.closest(".card-toggle");
+  if (!toggle) return;
+  const open = toggle.getAttribute("aria-expanded") !== "true";
+  toggle.setAttribute("aria-expanded", String(open));
+  toggle.closest(".card").querySelector(".card-body").hidden = !open;
 });
 </script>
 </body>

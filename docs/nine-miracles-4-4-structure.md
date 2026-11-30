@@ -79,7 +79,7 @@ These help the grid; see the 8:14–17 notes for the full lists.
 
 ---
 
-## Plan: a 4 × 2 grid below the outline table (not built yet)
+## The grid below the outline table (built 2026-11-10)
 
 The user's design, 2026-11-10. Model: the user's Genesis 1 page, `/Users/davidfisher/Documents/Christ/Genesis/github/bibleproject-genesis-one/public/index.html` (deployed at https://bibleproject-genesis-one.web.app/). There, days 1–3 sit in the left column and days 4–6 in the right, so each row pairs Environment with Inhabitants. Each day is a white card with a title ("Day 4: Inhabitants = Skies/Heavens"), the text in lines and indents, and repeated phrases highlighted with counters ("1/10"). A left drawer, "Phrase Focus", has buttons that fade everything except one phrase family.
 
@@ -124,6 +124,13 @@ More links these titles bring out:
 - **3 ↔ 7, generations.** 10:35 uses both words of this pair: "a **daughter** against her mother, and a daughter-in-law against her **mother-in-law**" (θυγατέρα … πενθερᾶς). These are the only two uses of πενθερά in Matthew (8:14; 10:35).
 
 Spelling for the build: Centurion, Chaos, "Giving life out of non-life". Story 5 could say "Demonized" (Tim's word, and Choice 6 in the 8:14–17 notes) instead of "Demon possessed" to match the text. That's the user's call: row titles may use familiar names.
+
+### Built (2026-11-10)
+
+- `public/ninemiraclestories.html`, section `#pairs` ("The Stories in Pairs"): a heading, a short summary, then eight white cards from the `PAIRS` list in the page script. They are in pair order, so a phone's single column keeps each pair together; from 769px up the grid has two columns. Each card's left edge is its 3-3-3 group color (green 1–3, blue 4–6, orange 7–9), so both structures show at once.
+- Each card renders the shared units with `LiteraryDesign.render` (same text, boxes, highlights and ⓘ as the 📖 panels). The unit's own reference and credit line are hidden in the cards; the credits are listed once below the grid, grouped by story.
+- Each card folds up on its own (click its title); all start open.
+- Not done yet: the pair highlights themselves. They will go into the units, so they show in the table panels too.
 
 ### Still open
 
