@@ -13,8 +13,8 @@ const LiteraryDesign = (() => {
   function parseRef(ref, chapter) {
     const parts = ref.trim().split(":");
     return parts.length === 2
-      ? verseKey(+parts[0], +parts[1])
-      : verseKey(chapter, +parts[0]);
+      ? verseKey(+parts[0], parseInt(parts[1]))
+      : verseKey(chapter, parseInt(parts[0]));
   }
 
   // Leaf groups are the lines of the design.
@@ -35,9 +35,11 @@ const LiteraryDesign = (() => {
 
   // Remove every line that holds no verse in [from, to]. Verse markers that go
   // backwards (e.g. the footnote-style 1..7 inside Matthew 4:23-24) are ignored.
-  function sliceToRange(doc, startChapter, from, to) {
+  // firstLineOnly (a range ending "9a"): keep only the first line of the last verse.
+  function sliceToRange(doc, startChapter, from, to, firstLineOnly) {
     let chapter = startChapter;
     let current = 0;
+    let lastVerseLines = 0;
     for (const line of leafGroups(doc)) {
       const keys = [];
       if (current) keys.push(current);
@@ -63,6 +65,7 @@ const LiteraryDesign = (() => {
       })();
       const lineKeys = opensWithVerse && keys.length > 1 ? keys.slice(1) : keys;
       if (!lineKeys.some((k) => k >= from && k <= to)) line.remove();
+      else if (firstLineOnly && lineKeys.includes(to) && lastVerseLines++) line.remove();
     }
     // Drop containers that are now empty, then stray optbreaks.
     let removed = true;
@@ -207,10 +210,12 @@ const LiteraryDesign = (() => {
       // So are units the range fully covers: the genealogy (1:1-17) also uses verse
       // markers to count generations (1-41), which slicing would mistake for verses.
       const [unitFrom, unitTo] = rangeKeys(visual.reference.match(/\d+:[\d:–-]+$/)[0]);
-      const [from, to] = range ? rangeKeys(range) : [0, 0];
-      if (range && doc.getElementsByTagName("verse").length && !(from <= unitFrom && unitTo <= to)) {
+      // A unit loaded as "id@6:9a" brings its own range, which wins over the row's.
+      const unitRange = visual.range || range;
+      const [from, to] = unitRange ? rangeKeys(unitRange) : [0, 0];
+      if (unitRange && doc.getElementsByTagName("verse").length && !(from <= unitFrom && unitTo <= to)) {
         const startChapter = +visual.reference.match(/(\d+):\d+/)[1];
-        sliceToRange(doc, startChapter, ...rangeKeys(range));
+        sliceToRange(doc, startChapter, from, to, /\da$/.test(unitRange));
         if (!doc.getElementsByTagName("group").length) continue;
       }
       root.appendChild(convert(doc.documentElement));
@@ -249,7 +254,10 @@ const LiteraryDesign = (() => {
     return bundles;
   }
 
+  // "matthew-6-5-15@6:9a" loads the unit with its own range (here a lead-in line).
   async function load(unitId) {
+    const [id, range] = unitId.split("@");
+    if (range) return { ...(await load(id)), range };
     await bundles;
     if (!cache.has(unitId)) {
       cache.set(
